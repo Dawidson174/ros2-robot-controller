@@ -8,9 +8,8 @@ class VisualController(Node):
     def __init__(self):
         super().__init__('visual_controller')
         
-        self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
+        self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)        
         self.cap = cv2.VideoCapture(1)
-        
         self.timer = self.create_timer(0.033, self.timer_callback)
         
         self.cmd = Twist()
@@ -49,10 +48,10 @@ class VisualController(Node):
                 marker_y = int((c[0][1] + c[2][1]) / 2)
                 
                 if marker_y < center_y:
-                    self.cmd.linear.x = 1.0
+                    self.cmd.linear.x = 0.2
                     cv2.putText(frame, "ARUCO: FORWARD", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
                 else:
-                    self.cmd.linear.x = -1.0
+                    self.cmd.linear.x = -0.2
                     cv2.putText(frame, "ARUCO: BACKWARD", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
             else:
                 self.cmd.linear.x = 0.0
